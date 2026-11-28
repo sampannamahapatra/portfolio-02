@@ -159,7 +159,7 @@ const EARLIER_PROJECTS = [
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <span
-      className={`${mono} inline-flex items-center gap-2.5 rounded-full border border-[#4A94BA]/35 bg-[#4A94BA]/10 px-4 py-2 text-[13px] font-semibold uppercase tracking-[0.28em] text-[#a5dcf3] shadow-[0_0_24px_rgba(74,148,186,0.15)]`}
+      className={`${mono} inline-flex items-center gap-2.5 rounded-full border border-[#4A94BA]/35 bg-[#4A94BA]/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] sm:px-4 sm:py-2 sm:text-[13px] sm:tracking-[0.28em] text-[#a5dcf3] shadow-[0_0_24px_rgba(74,148,186,0.15)]`}
     >
       <span className="h-1.5 w-1.5 rounded-full bg-[#7cc4e4] shadow-[0_0_8px_#7cc4e4]" />
       {children}
@@ -439,7 +439,7 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
               <Eyebrow>Co-Founder &amp; Chief Operating Officer</Eyebrow>
             </Reveal>
 
-            <div className="mt-14 grid items-center gap-10 @4xl:grid-cols-[1.05fr_0.95fr]">
+            <div className="mt-14 grid items-center gap-10 @4xl:grid-cols-[1.05fr_0.95fr] [&>*]:min-w-0">
               <Reveal>
                 <a
                   href={HAORGRIX_PROFILE}

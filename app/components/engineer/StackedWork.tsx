@@ -1,11 +1,13 @@
 "use client";
 
-import { useContext, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { motion, useInView, useMotionValueEvent, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { ArrowUpRight, Trophy } from "lucide-react";
 import { Preview, hostOf, type Project } from "./ProjectCard";
 import { ScrollContainerContext } from "./ScrollLight";
 import { mono, sora } from "./styles";
+
+const STACK_MIN_WIDTH = 900;
 
 type Chapter = { label: string; projects: Project[] };
 type Entry = { project: Project; chapter: string };
@@ -23,9 +25,9 @@ function DeployLine({ project }: { project: Project }) {
   const result = project.live ? `✓ live · ${hostOf(project.live)}` : "✓ shipped";
 
   return (
-    <div ref={ref} className={`${mono} rounded-xl border border-white/[0.06] bg-black/40 px-4 py-3 text-[12px] leading-relaxed`}>
+    <div ref={ref} className={`${mono} overflow-hidden rounded-xl border border-white/[0.06] bg-black/40 px-4 py-3 text-[11px] leading-relaxed @xl:text-[12px]`}>
       <motion.span
-        className="block overflow-hidden whitespace-nowrap text-slate-300"
+        className="block max-w-full overflow-hidden text-ellipsis whitespace-nowrap text-slate-300"
         initial={{ width: 0 }}
         animate={inView ? { width: `${command.length}ch` } : {}}
         transition={{ duration: command.length * 0.035, ease: "linear" }}
@@ -33,7 +35,7 @@ function DeployLine({ project }: { project: Project }) {
         {command}
       </motion.span>
       <motion.span
-        className="block text-emerald-400"
+        className="block truncate text-emerald-400"
         initial={{ opacity: 0, y: 4 }}
         animate={inView ? { opacity: 1, y: 0 } : {}}
         transition={{ delay: command.length * 0.035 + 0.25, duration: 0.4 }}
@@ -49,18 +51,20 @@ function CaseFile({
   index,
   total,
   progress,
+  stacked,
 }: {
   entry: Entry;
   index: number;
   total: number;
   progress: MotionValue<number>;
+  stacked: boolean;
 }) {
   const { project } = entry;
   const isLast = index === total - 1;
   const covered = Math.min(1, (index + 1) / total);
   const coverStart = Math.min(covered, (index + 0.55) / total);
-  const scale = useTransform(progress, [coverStart, 1], [1, isLast ? 1 : 1 - (total - index) * 0.035]);
-  const shade = useTransform(progress, [coverStart, covered], [0, isLast ? 0 : 0.6]);
+  const scale = useTransform(progress, [coverStart, 1], [1, isLast || !stacked ? 1 : 1 - (total - index) * 0.035]);
+  const shade = useTransform(progress, [coverStart, covered], [0, isLast || !stacked ? 0 : 0.6]);
 
   return (
     <div className="@5xl:sticky @5xl:h-[80vh]" style={{ top: `calc(7rem + ${index * 14}px)` }}>
@@ -71,7 +75,7 @@ function CaseFile({
         whileInView={{ y: 0, opacity: 1 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="group relative grid gap-8 overflow-hidden rounded-3xl border border-white/[0.08] bg-[linear-gradient(160deg,#1a1e2e,#0c0e16)] p-5 shadow-[0_-20px_60px_rgba(0,0,0,0.45)] @3xl:p-7 @5xl:min-h-[min(36rem,calc(80vh-1rem))] @5xl:grid-cols-[1.15fr_1fr] @5xl:items-center"
+        className="group relative grid gap-8 overflow-hidden rounded-3xl border border-white/[0.08] bg-[linear-gradient(160deg,#1a1e2e,#0c0e16)] p-5 shadow-[0_-20px_60px_rgba(0,0,0,0.45)] @3xl:p-7 @5xl:min-h-[min(36rem,calc(80vh-1rem))] @5xl:grid-cols-[1.15fr_1fr] @5xl:items-center [&>*]:min-w-0"
       >
         <motion.div aria-hidden className="pointer-events-none absolute inset-0 z-30 rounded-3xl bg-[#07080d]" style={{ opacity: shade }} />
         <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#4A94BA]/10 blur-3xl transition-opacity duration-700 group-hover:opacity-100" />
@@ -82,11 +86,11 @@ function CaseFile({
 
         <div className="relative flex flex-col">
           <div className="flex items-baseline justify-between gap-4">
-            <span className={`${sora} text-5xl font-bold tracking-[-0.05em] text-white/90 @3xl:text-6xl`}>
+            <span className={`${sora} whitespace-nowrap text-5xl font-bold tracking-[-0.05em] text-white/90 @3xl:text-6xl`}>
               {String(index + 1).padStart(2, "0")}
               <span className="text-lg font-medium text-slate-600"> / {String(total).padStart(2, "0")}</span>
             </span>
-            <span className={`${mono} text-right text-[9px] uppercase tracking-[0.25em] text-slate-500`}>{entry.chapter}</span>
+            <span className={`${mono} hidden text-right text-[9px] uppercase tracking-[0.25em] text-slate-500 @xl:inline`}>{entry.chapter}</span>
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -152,6 +156,15 @@ export default function StackedWork({ chapters }: { chapters: Chapter[] }) {
   const entries: Entry[] = chapters.flatMap((c) => c.projects.map((project) => ({ project, chapter: c.label })));
   const total = entries.length;
   const [active, setActive] = useState(0);
+  const [stacked, setStacked] = useState(false);
+
+  useEffect(() => {
+    const el = stackRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) => setStacked(entry.contentRect.width >= STACK_MIN_WIDTH));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const { scrollYProgress } = useScroll({
     container: container ?? undefined,
@@ -184,7 +197,7 @@ export default function StackedWork({ chapters }: { chapters: Chapter[] }) {
 
       <div ref={stackRef} className="space-y-8 @5xl:space-y-0">
         {entries.map((e, i) => (
-          <CaseFile key={e.project.title} entry={e} index={i} total={total} progress={scrollYProgress} />
+          <CaseFile key={e.project.title} entry={e} index={i} total={total} progress={scrollYProgress} stacked={stacked} />
         ))}
       </div>
     </div>

@@ -163,7 +163,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
                             </motion.a>
 
                             <div className="flex-1 max-w-lg relative md:before:absolute before:-left-8 before:top-2 before:w-px before:h-full before:bg-gradient-to-b before:from-white/30 before:to-transparent text-center md:text-left">
-                                <p className="text-xs sm:text-sm md:text-lg font-light leading-relaxed text-stone-400">
+                                <p className="text-sm md:text-lg font-light leading-relaxed text-stone-300 md:text-stone-400">
                                     <strong className="text-white font-normal">Bass Guitar</strong> is the art of grounding the melody and driving the rhythm.
                                     It&apos;s a visceral way to tell stories through low frequencies and <span className="text-white/90 font-medium italic select-none">share heavy emotions</span> with the crowd.
                                 </p>
@@ -400,7 +400,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
                             {/* Large Feature Item */}
                             <motion.div 
                                 whileHover={{ scale: 0.99 }}
-                                className="md:col-span-8 md:row-span-2 relative overflow-hidden group cursor-pointer rounded-sm border border-white/5"
+                                className="aspect-[4/3] md:aspect-auto md:col-span-8 md:row-span-2 relative overflow-hidden group cursor-pointer rounded-sm border border-white/5"
                             >
                                 <Image 
                                     src="/images/artist_showcase_1_1775469254138.png" 
@@ -420,7 +420,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
                             {/* Detail Item 1 */}
                             <motion.div 
                                 whileHover={{ scale: 0.99 }}
-                                className="md:col-span-4 relative overflow-hidden group cursor-pointer rounded-sm border border-white/5"
+                                className="aspect-[4/3] md:aspect-auto md:col-span-4 relative overflow-hidden group cursor-pointer rounded-sm border border-white/5"
                             >
                                 <Image 
                                     src="/images/artist_showcase_2_1775469270702.png" 
@@ -438,7 +438,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
                             {/* Detail Item 2 */}
                             <motion.div 
                                 whileHover={{ scale: 0.99 }}
-                                className="md:col-span-4 relative overflow-hidden group cursor-pointer rounded-sm border border-white/5"
+                                className="aspect-[4/3] md:aspect-auto md:col-span-4 relative overflow-hidden group cursor-pointer rounded-sm border border-white/5"
                             >
                                 <Image 
                                     src="/images/artist_showcase_3_1775469288323.png" 
@@ -453,7 +453,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
                             {/* Medium Feature Item */}
                             <motion.div 
                                 whileHover={{ scale: 0.99 }}
-                                className="md:col-span-4 md:row-span-1 relative overflow-hidden group cursor-pointer rounded-sm border border-white/5"
+                                className="aspect-[4/3] md:aspect-auto md:col-span-4 md:row-span-1 relative overflow-hidden group cursor-pointer rounded-sm border border-white/5"
                             >
                                 <Image 
                                     src="/images/artist_showcase_4_1775469303104.png" 
@@ -483,7 +483,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
                             </div>
                         </div>
 
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <div className="grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4 md:gap-8">
 
                             {[
                                 { title: "Bikkhob", artist: "Strive", status: "Released", color: "from-stone-900/80", link: "https://youtu.be/p-0fFCdOKmw?si=7ZBHo1a0lYwgl6P7" },
@@ -527,7 +527,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
                                         </div>
                                     </div>
 
-                                    <h3 className="text-2xl text-stone-200 mb-2 font-serif italic" style={{ fontFamily: 'var(--font-playfair), serif' }}>{album.title}</h3>
+                                    <h3 className="text-lg md:text-2xl text-stone-200 mb-2 font-serif italic" style={{ fontFamily: 'var(--font-playfair), serif' }}>{album.title}</h3>
                                     <div className="flex items-center justify-between">
                                         <p className="text-[10px] uppercase tracking-widest text-stone-500">{album.artist}</p>
                                         <span className="text-[9px] uppercase tracking-wider px-2 py-0.5 border border-stone-800 text-stone-600 rounded-full">{album.status}</span>

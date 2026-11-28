@@ -110,7 +110,7 @@ export default function Home() {
 
       {/* Mobile Toggle Button */}
       {!isDesktop && isOpen && (
-        <div className="fixed bottom-8 right-8 z-[60] flex flex-col items-end gap-3">
+        <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col items-end gap-3">
           <AnimatePresence>
             {hintSide === activeMobileSide && (
               <motion.div
@@ -130,13 +130,13 @@ export default function Home() {
             transition={{ delay: 0.2, type: "spring" }}
             onClick={toggleMobileSide}
             aria-label={`Switch to ${activeMobileSide === "engineer" ? "artist" : "professional"} mode`}
-            className="p-5 rounded-full shadow-2xl glass-nav border border-white/20 flex items-center justify-center transition-all duration-500 hover:scale-110 active:scale-90 group relative"
+            className="p-3.5 rounded-full shadow-2xl glass-nav border border-white/20 flex items-center justify-center transition-all duration-500 hover:scale-110 active:scale-90 group relative"
             style={{
               boxShadow: activeMobileSide === "engineer" ? "0 0 30px rgba(34,211,238,0.3)" : "0 0 30px rgba(245,158,11,0.3)"
             }}
           >
             <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-white/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-            {activeMobileSide === "engineer" ? <Music size={28} className="text-amber-500" /> : <Code2 size={28} className="text-cyan-400" />}
+            {activeMobileSide === "engineer" ? <Music size={22} className="text-amber-500" /> : <Code2 size={22} className="text-cyan-400" />}
           </motion.button>
         </div>
       )}

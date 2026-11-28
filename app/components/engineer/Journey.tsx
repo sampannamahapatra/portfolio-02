@@ -213,10 +213,10 @@ function MilestoneCard({ m, side, onOpen }: { m: Milestone; side: "left" | "righ
           }}
           whileHover={{ y: -6 }}
           transition={{ type: "spring", stiffness: 300, damping: 22 }}
-          className={`${card} group relative overflow-hidden p-7 transition-colors duration-500 hover:border-[#4A94BA]/40 ${clickable ? "cursor-pointer" : ""}`}
+          className={`${card} group relative overflow-hidden p-5 transition-colors @xl:p-7 duration-500 hover:border-[#4A94BA]/40 ${clickable ? "cursor-pointer" : ""}`}
         >
           <span
-            className={`${sora} pointer-events-none absolute -right-2 -top-6 select-none text-[6.5rem] font-bold leading-none tracking-[-0.06em] text-white/[0.035] transition-colors duration-700 group-hover:text-[#4A94BA]/10`}
+            className={`${sora} pointer-events-none absolute -right-2 -top-6 select-none text-[4.5rem] font-bold leading-none @xl:text-[6.5rem] tracking-[-0.06em] text-white/[0.035] transition-colors duration-700 group-hover:text-[#4A94BA]/10`}
           >
             {m.year}
           </span>
@@ -276,13 +276,13 @@ function MilestoneCard({ m, side, onOpen }: { m: Milestone; side: "left" | "righ
           </ul>
 
           {m.place && (
-            <div className="relative mt-6 flex items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+            <div className="relative mt-6 flex flex-wrap items-center justify-between gap-x-3 gap-y-3 border-t border-white/[0.06] pt-4">
               <span className={`${mono} flex items-center gap-2 text-[10px] uppercase tracking-[0.2em] text-slate-500`}>
                 <MapPin size={12} className="text-[#7cc4e4]" />
                 {m.place.area}
               </span>
               <span
-                className={`${sora} inline-flex items-center gap-1.5 rounded-full border border-white/10 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-200 transition-colors group-hover:border-[#4A94BA] group-hover:bg-[#4A94BA] group-hover:text-white`}
+                className={`${sora} inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 px-3.5 py-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-slate-200 transition-colors group-hover:border-[#4A94BA] group-hover:bg-[#4A94BA] group-hover:text-white`}
               >
                 View on map
               </span>
