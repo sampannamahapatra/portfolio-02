@@ -1,11 +1,13 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import {
   ArrowUp,
   ArrowUpRight,
+  Check,
+  Copy,
   Github,
   Mail,
   Terminal,
@@ -199,6 +201,37 @@ function SectionHeading({
   );
 }
 
+function CopyEmailButton() {
+  const [copied, setCopied] = useState(false);
+
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      setCopied(true);
+    } catch {
+      window.prompt("Copy my email:", EMAIL);
+    }
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      aria-live="polite"
+      className={`${sora} inline-flex items-center gap-2 rounded-full border border-white/15 px-8 py-4 text-xs font-medium uppercase tracking-[0.08em] text-white transition hover:border-white/40`}
+    >
+      {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+      {copied ? "Copied" : "Copy email"}
+    </button>
+  );
+}
+
 const reveal: Variants = {
   hidden: { opacity: 0, y: 24 },
   visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
@@ -307,7 +340,7 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
                     View my work
                   </a>
                   <a
-                    href={`mailto:${EMAIL}`}
+                    href="#engineer-contact"
                     className={`${sora} rounded-full border border-white/15 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.08em] text-white transition hover:border-white/40`}
                   >
                     Let&apos;s talk
@@ -587,6 +620,7 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
                 >
                   <Mail size={14} /> Email me
                 </a>
+                <CopyEmailButton />
                 <a
                   href={GITHUB}
                   target="_blank"
