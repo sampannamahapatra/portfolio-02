@@ -95,7 +95,6 @@ const MILESTONES: Milestone[] = [
     icon: Users,
     details: ["Executive committee of the university computer club."],
     social: { label: "NUB Computer Club on Facebook", url: "https://www.facebook.com/nubccofficial", kind: "page", height: 560 },
-    place: { name: "Northern University Bangladesh", query: "Northern University Bangladesh, Dhaka", area: "Dhaka" },
   },
   {
     year: "Service",
@@ -111,7 +110,6 @@ const MILESTONES: Milestone[] = [
       kind: "post",
       height: 640,
     },
-    place: { name: "Flood relief, Sunamganj", query: "Sunamganj, Bangladesh", area: "Sunamganj, Sylhet Division" },
   },
 ];
 
