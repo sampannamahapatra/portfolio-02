@@ -25,6 +25,8 @@ const THEME: Record<
     dot: string;
     button: string;
     wordmark: string;
+    signature: string;
+    signatureSize: string;
     tagline: string;
     grain: boolean;
   }
@@ -42,6 +44,8 @@ const THEME: Record<
     button: "border-white/10 text-slate-200 hover:border-[#4A94BA] hover:bg-[#4A94BA] hover:text-white",
     wordmark:
       "font-[family-name:var(--font-sora)] font-bold tracking-[-0.06em] text-transparent bg-clip-text bg-gradient-to-b from-white/[0.14] to-white/0",
+    signature: "CALM SYSTEMS",
+    signatureSize: "text-[clamp(2.25rem,9.5cqw,7.5rem)]",
     tagline: "Full-stack & machine learning engineer. Disciplined backends, applied AI, sharp interfaces.",
     grain: false,
   },
@@ -57,6 +61,8 @@ const THEME: Record<
     dot: "bg-amber-400",
     button: "border-stone-700 text-stone-200 hover:border-amber-400/70 hover:bg-amber-400/10 hover:text-amber-100",
     wordmark: "font-[family-name:var(--font-playfair)] italic text-transparent bg-clip-text bg-gradient-to-b from-stone-100/[0.14] to-stone-100/0",
+    signature: "Let it resonate.",
+    signatureSize: "text-[clamp(2.5rem,10.5cqw,8.5rem)]",
     tagline: "Bassist in the Bangladeshi underground. Low end, heavy emotion, stories told through sound.",
     grain: true,
   },
@@ -201,9 +207,9 @@ export default function SiteFooter({ variant, nav }: { variant: Variant; nav: Na
           initial={{ y: "35%", opacity: 0 }}
           animate={markInView ? { y: "0%", opacity: 1 } : {}}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className={`mt-14 select-none whitespace-nowrap text-center leading-[0.85] text-[clamp(3rem,13.5cqw,10rem)] ${t.wordmark}`}
+          className={`mt-14 select-none whitespace-nowrap pb-[0.12em] text-center leading-[0.95] ${t.signatureSize} ${t.wordmark}`}
         >
-          {variant === "artist" ? "Sampanna." : "SAMPANNA"}
+          {t.signature}
         </motion.div>
 
         <div className="mt-8 flex flex-col-reverse items-start justify-between gap-5 border-t border-white/[0.06] pt-6 @xl:flex-row @xl:items-center">
