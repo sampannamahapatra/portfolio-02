@@ -27,6 +27,7 @@ import { card, gradientText, mono, sora } from "./engineer/styles";
 import ScrollLight, { ScrollContainerContext } from "./engineer/ScrollLight";
 import SectionCursor from "./engineer/SectionCursor";
 import Journey from "./engineer/Journey";
+import SiteFooter from "./SiteFooter";
 import LiveSiteWindow from "./engineer/LiveSiteWindow";
 
 const EMAIL = "sampannamahapatra6@gmail.com";
@@ -641,6 +642,17 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
               </p>
             </Reveal>
           </section>
+
+          <SiteFooter
+            variant="engineer"
+            nav={[
+              { label: "About", href: "#engineer-about" },
+              { label: "Journey", href: "#engineer-education" },
+              { label: "HaorGrix", href: "#engineer-haorgrix" },
+              { label: "Work", href: "#engineer-projects" },
+              { label: "Contact", href: "#engineer-contact" },
+            ]}
+          />
         </motion.div>
       </div>
       </ScrollContainerContext.Provider>

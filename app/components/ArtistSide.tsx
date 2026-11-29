@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import Image from "next/image";
+import SiteFooter from "./SiteFooter";
 import { motion, AnimatePresence, Variants } from "framer-motion";
 import { Music, AudioLines, Hexagon, ExternalLink, Play, ArrowRight } from "lucide-react";
 
@@ -548,13 +549,23 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
                         Let&apos;s Create.
                     </h2>
 
-                    <a href="mailto:sampannamahapatra6@gmail.com" className="group relative inline-flex items-center gap-4 text-stone-400 hover:text-white transition-colors z-10">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=sampannamahapatra6%40gmail.com" target="_blank" rel="noopener noreferrer" className="group relative inline-flex items-center gap-4 text-stone-400 hover:text-white transition-colors z-10">
                         <span className="uppercase tracking-[0.3em] text-xs font-medium">Send Transmission</span>
                         <span className="w-12 h-px bg-stone-700 group-hover:bg-white group-hover:w-20 transition-all duration-500" />
                         <ArrowRight size={16} className="-ml-3 opacity-0 group-hover:opacity-100 group-hover:translate-x-3 transition-all duration-500" />
                     </a>
                 </section>
 
+                <SiteFooter
+                    variant="artist"
+                    nav={[
+                        { label: "Hero", href: "#artist-hero" },
+                        { label: "Story", href: "#artist-story" },
+                        { label: "Gallery", href: "#artist-gallery" },
+                        { label: "Discography", href: "#artist-work" },
+                        { label: "Contact", href: "#artist-contact" },
+                    ]}
+                />
                 </motion.div>
             </div>
         </div>
