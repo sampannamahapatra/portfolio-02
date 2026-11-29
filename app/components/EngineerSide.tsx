@@ -30,6 +30,7 @@ import Journey from "./engineer/Journey";
 import LiveSiteWindow from "./engineer/LiveSiteWindow";
 
 const EMAIL = "sampannamahapatra6@gmail.com";
+const GMAIL_COMPOSE = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(EMAIL)}`;
 const GITHUB = "https://github.com/sampannamahapatra";
 const HAORGRIX_PROFILE = "https://haorgrix.com/team/sampanna-mahapatra";
 
@@ -615,7 +616,9 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
               </ScrollLight>
               <div className="mt-10 flex flex-wrap justify-center gap-3">
                 <a
-                  href={`mailto:${EMAIL}`}
+                  href={GMAIL_COMPOSE}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className={`${sora} inline-flex items-center gap-2 rounded-full bg-[#4A94BA] px-8 py-4 text-xs font-medium uppercase tracking-[0.08em] text-white shadow-[0_0_30px_rgba(74,148,186,0.3)] transition hover:bg-[#5aa5cb]`}
                 >
                   <Mail size={14} /> Email me
@@ -630,6 +633,12 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
                   GitHub <ArrowUpRight size={14} />
                 </a>
               </div>
+              <p className={`${mono} mt-6 text-xs tracking-[0.08em] text-slate-500`}>
+                or write to{" "}
+                <a href={`mailto:${EMAIL}`} className="text-[#7cc4e4] underline decoration-[#7cc4e4]/30 underline-offset-4 transition-colors hover:text-white">
+                  {EMAIL}
+                </a>
+              </p>
             </Reveal>
           </section>
         </motion.div>
