@@ -3,7 +3,7 @@
 import React, { useContext, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useInView, useScroll, useSpring, useTransform } from "framer-motion";
-import { ArrowUpRight, GraduationCap, HeartHandshake, MapPin, School, Users, X, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Check, GraduationCap, HeartHandshake, Link2, MapPin, School, Users, X, type LucideIcon } from "lucide-react";
 import { ScrollContainerContext } from "./ScrollLight";
 import { card, gradientText, mono, sora } from "./styles";
 
@@ -11,7 +11,7 @@ type Place = { name: string; query: string; area: string };
 
 type Social = { label: string; url: string; kind: "page" | "post"; height: number };
 
-type Popup = { type: "map"; place: Place } | { type: "social"; social: Social };
+type Popup = { type: "map"; place: Place } | { type: "social"; social: Social; m: Milestone };
 
 const FB_ICON = (
   <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" fill="currentColor">
@@ -223,28 +223,161 @@ function MapModal({ place, onClose }: { place: Place; onClose: () => void }) {
   );
 }
 
-function SocialModal({ social, onClose }: { social: Social; onClose: () => void }) {
+function useCopy(text: string) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 1800);
+    return () => clearTimeout(t);
+  }, [copied]);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      window.prompt("Copy link:", text);
+    }
+  };
+  return { copied, copy };
+}
+
+function SocialModal({ m, social, onClose }: { m: Milestone; social: Social; onClose: () => void }) {
+  const [loaded, setLoaded] = useState(false);
+  const { copied, copy } = useCopy(social.url);
   const href = encodeURIComponent(social.url);
   const src =
     social.kind === "page"
       ? `https://www.facebook.com/plugins/page.php?href=${href}&tabs=timeline&width=500&height=${social.height}&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false`
       : `https://www.facebook.com/plugins/post.php?href=${href}&show_text=true&width=500`;
+  const display = social.url.replace(/^https?:\/\/(www\.)?/, "").replace(/[?#].*$/, "");
 
-  return (
-    <Modal icon={FB_ICON} title={social.label} subtitle="facebook.com" action={{ href: social.url, label: "Open on Facebook" }} onClose={onClose}>
-      <div className="flex justify-center bg-[#f0f2f5] p-3 sm:p-5">
-        <iframe
-          title={social.label}
-          src={src}
-          width={500}
-          height={social.height}
-          className="w-full max-w-[500px] rounded-lg border-0 bg-white"
-          style={{ height: social.height }}
-          loading="lazy"
-          allow="encrypted-media; clipboard-write; picture-in-picture; web-share"
-        />
-      </div>
-    </Modal>
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [onClose]);
+
+  return createPortal(
+    <motion.div
+      className="fixed inset-0 z-[9000] flex items-center justify-center bg-[#05060a]/80 p-3 backdrop-blur-xl sm:p-6"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+    >
+      <motion.div
+        role="dialog"
+        aria-modal="true"
+        aria-label={social.label}
+        className="relative grid max-h-[92dvh] w-full max-w-5xl grid-rows-[auto_minmax(0,1fr)] overflow-hidden rounded-3xl border border-white/10 bg-[#0c0e15] shadow-[0_50px_140px_rgba(0,0,0,0.75)] md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:grid-rows-1"
+        initial={{ opacity: 0, y: 40, scale: 0.95 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 24, scale: 0.97 }}
+        transition={{ type: "spring", stiffness: 240, damping: 26 }}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <button
+          onClick={onClose}
+          aria-label="Close"
+          autoFocus
+          className="absolute right-4 top-4 z-20 rounded-full border border-white/10 bg-black/40 p-2 text-slate-300 backdrop-blur-md transition-colors hover:border-white/30 hover:text-white"
+        >
+          <X size={16} />
+        </button>
+
+        <aside className="relative flex flex-col overflow-hidden border-b border-white/[0.06] p-6 md:border-b-0 md:border-r md:p-9">
+          <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#1877F2]/15 blur-3xl" />
+          <div className="relative flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#1877F2] text-white shadow-[0_0_24px_rgba(24,119,242,0.45)]">
+              {FB_ICON}
+            </span>
+            <span className={`${mono} text-[10px] uppercase tracking-[0.25em] text-slate-400`}>
+              Facebook {social.kind === "post" ? "post" : "page"}
+            </span>
+            <span className={`${mono} ml-1 rounded-full px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] ${KIND_STYLE[m.kind]}`}>{m.kind}</span>
+          </div>
+
+          <h2 className={`${sora} relative mt-6 text-2xl font-bold leading-[1.1] tracking-[-0.03em] text-white md:mt-10 md:text-[2rem]`}>{m.title}</h2>
+          <p className="relative mt-2 text-sm text-slate-400 md:text-base">{m.org}</p>
+          <p className={`${mono} relative mt-3 text-[10px] uppercase tracking-[0.25em] text-[#7cc4e4]`}>{m.period}</p>
+
+          <ul className="relative mt-6 hidden space-y-2.5 text-sm leading-relaxed text-slate-300 md:block">
+            {m.details.map((d) => (
+              <li key={d} className="flex gap-3">
+                <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-[#7cc4e4]" />
+                {d}
+              </li>
+            ))}
+          </ul>
+
+          <div className="relative mt-6 flex flex-wrap gap-2 md:mt-auto md:pt-10">
+            <a
+              href={social.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${sora} group/open inline-flex items-center gap-2 rounded-full bg-[#1877F2] px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-white shadow-[0_10px_30px_rgba(24,119,242,0.35)] transition hover:bg-[#2d86ff]`}
+            >
+              Open on Facebook
+              <ArrowUpRight size={14} className="transition-transform group-hover/open:-translate-y-0.5 group-hover/open:translate-x-0.5" />
+            </a>
+            <button
+              type="button"
+              onClick={copy}
+              aria-live="polite"
+              className={`${sora} inline-flex items-center gap-2 rounded-full border border-white/12 px-5 py-3 text-[11px] font-semibold uppercase tracking-[0.1em] text-slate-200 transition hover:border-white/30 hover:text-white`}
+            >
+              {copied ? <Check size={14} className="text-emerald-400" /> : <Link2 size={14} />}
+              {copied ? "Copied" : "Copy link"}
+            </button>
+          </div>
+        </aside>
+
+        <section className="relative min-h-0 overflow-y-auto bg-[radial-gradient(ellipse_at_top,rgba(24,119,242,0.14),transparent_60%),linear-gradient(180deg,#11141d,#0a0c12)] px-4 py-6 md:px-10 md:py-12">
+          <div className="pointer-events-none absolute inset-0 opacity-[0.04] [background-image:radial-gradient(#fff_1px,transparent_1px)] [background-size:18px_18px]" />
+          <div className="relative mx-auto w-full max-w-[500px]">
+            <div className="overflow-hidden rounded-2xl border border-white/10 bg-white shadow-[0_30px_80px_rgba(0,0,0,0.55)] ring-1 ring-black/5">
+              <div className="flex items-center gap-2 border-b border-slate-200 bg-slate-50 px-4 py-2.5">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#ff5f57]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]" />
+                <span className={`${mono} ml-3 truncate rounded-md bg-white px-3 py-1 text-[10px] text-slate-500 ring-1 ring-slate-200`}>{display}</span>
+              </div>
+              <div className="relative" style={{ height: social.height }}>
+                {!loaded && (
+                  <div aria-hidden className="absolute inset-0 animate-pulse space-y-3 p-4">
+                    <div className="flex items-center gap-3">
+                      <div className="h-10 w-10 rounded-full bg-slate-200" />
+                      <div className="flex-1 space-y-2">
+                        <div className="h-3 w-1/2 rounded bg-slate-200" />
+                        <div className="h-2.5 w-1/4 rounded bg-slate-100" />
+                      </div>
+                    </div>
+                    {social.height > 200 && <div className="h-[55%] rounded-xl bg-slate-100" />}
+                    <div className="h-2.5 w-5/6 rounded bg-slate-100" />
+                  </div>
+                )}
+                <iframe
+                  title={social.label}
+                  src={src}
+                  width={500}
+                  height={social.height}
+                  onLoad={() => setLoaded(true)}
+                  className={`block h-full w-full border-0 transition-opacity duration-500 ${loaded ? "opacity-100" : "opacity-0"}`}
+                  allow="encrypted-media; clipboard-write; picture-in-picture; web-share"
+                />
+              </div>
+            </div>
+            <p className={`${mono} mt-4 text-center text-[10px] uppercase tracking-[0.25em] text-slate-500`}>Live from Facebook</p>
+          </div>
+        </section>
+      </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
 
@@ -351,7 +484,7 @@ function MilestoneCard({ m, side, onOpen }: { m: Milestone; side: "left" | "righ
               </span>
               <div className="flex flex-wrap gap-2">
                 {m.social && (
-                  <button type="button" onClick={() => m.social && onOpen({ type: "social", social: m.social })} className={actionButton}>
+                  <button type="button" onClick={() => m.social && onOpen({ type: "social", social: m.social, m })} className={actionButton}>
                     {FB_ICON}
                     {m.social.kind === "post" ? "View post" : "Facebook"}
                   </button>
@@ -412,7 +545,7 @@ export default function Journey() {
 
       <AnimatePresence>
         {popup?.type === "map" && <MapModal key="map" place={popup.place} onClose={() => setPopup(null)} />}
-        {popup?.type === "social" && <SocialModal key="social" social={popup.social} onClose={() => setPopup(null)} />}
+        {popup?.type === "social" && <SocialModal key="social" m={popup.m} social={popup.social} onClose={() => setPopup(null)} />}
       </AnimatePresence>
     </div>
   );
