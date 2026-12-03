@@ -4,7 +4,8 @@ import { useEffect, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
 
-export type CursorMode = "default" | "spot" | "lens" | "diamond" | "cross" | "view" | "hello" | "link";
+export type CursorMode = "default" | "spot" | "lens" | "diamond" | "cross" | "view" | "hello" | "link" | "vinyl";
+export type CursorTheme = "engineer" | "artist";
 
 const SIZE: Record<CursorMode, number> = {
   default: 34,
@@ -15,30 +16,50 @@ const SIZE: Record<CursorMode, number> = {
   view: 92,
   hello: 130,
   link: 64,
+  vinyl: 84,
 };
 
 const LABEL: Partial<Record<CursorMode, string>> = { view: "View", hello: "Say hi" };
 
+const PALETTE: Record<CursorTheme, { spot: string; line: string; fill: string; glow: string; dot: string; ring: string }> = {
+  engineer: {
+    spot: "bg-[radial-gradient(circle,rgba(124,196,228,0.28),rgba(74,148,186,0.08)_45%,transparent_70%)]",
+    line: "#7cc4e4",
+    fill: "bg-[#4A94BA] shadow-[0_0_40px_rgba(74,148,186,0.55)]",
+    glow: "shadow-[0_0_18px_rgba(124,196,228,0.5)]",
+    dot: "bg-[#a5dcf3]",
+    ring: "border-[#7cc4e4] bg-[#7cc4e4]/10",
+  },
+  artist: {
+    spot: "bg-[radial-gradient(circle,rgba(251,191,36,0.26),rgba(220,38,38,0.1)_45%,transparent_70%)]",
+    line: "#fbbf24",
+    fill: "bg-amber-500 text-stone-950 shadow-[0_0_40px_rgba(245,158,11,0.5)]",
+    glow: "shadow-[0_0_18px_rgba(251,191,36,0.5)]",
+    dot: "bg-amber-200",
+    ring: "border-amber-300 bg-amber-300/10",
+  },
+};
+
 function modeAt(el: Element | null): CursorMode {
   if (!el) return "default";
-  if (el.closest("a, button")) {
-    const owner = el.closest<HTMLElement>("[data-cursor]");
-    return owner?.dataset.cursor === "view" ? "view" : "link";
-  }
   const owner = el.closest<HTMLElement>("[data-cursor]");
-  return (owner?.dataset.cursor as CursorMode | undefined) ?? "default";
+  const declared = owner?.dataset.cursor as CursorMode | undefined;
+  if (el.closest("a, button")) return declared === "view" || declared === "vinyl" ? declared : "link";
+  return declared ?? "default";
 }
 
-function Shape({ mode }: { mode: CursorMode }) {
+function Shape({ mode, theme }: { mode: CursorMode; theme: CursorTheme }) {
+  const p = PALETTE[theme];
   switch (mode) {
     case "spot":
-      return <div className="h-full w-full rounded-full bg-[radial-gradient(circle,rgba(124,196,228,0.28),rgba(74,148,186,0.08)_45%,transparent_70%)]" />;
+      return <div className={`h-full w-full rounded-full ${p.spot}`} />;
     case "lens":
       return <div className="h-full w-full rounded-full bg-white mix-blend-difference" />;
     case "diamond":
       return (
         <motion.div
-          className="h-full w-full rotate-45 border border-[#7cc4e4] shadow-[0_0_18px_rgba(124,196,228,0.5)]"
+          className={`h-full w-full rotate-45 border ${p.glow}`}
+          style={{ borderColor: p.line }}
           animate={{ rotate: [45, 225] }}
           transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
         />
@@ -46,26 +67,49 @@ function Shape({ mode }: { mode: CursorMode }) {
     case "cross":
       return (
         <div className="relative h-full w-full">
-          <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-[#7cc4e4]" />
-          <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-[#7cc4e4]" />
-          <span className="absolute inset-[30%] rounded-full border border-[#7cc4e4]/70" />
+          <span className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2" style={{ background: p.line }} />
+          <span className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2" style={{ background: p.line }} />
+          <span className="absolute inset-[30%] rounded-full border opacity-70" style={{ borderColor: p.line }} />
         </div>
+      );
+    case "vinyl":
+      return (
+        <motion.div
+          className="relative h-full w-full rounded-full bg-[#0a0a0a] shadow-[0_0_30px_rgba(0,0,0,0.6)] ring-1 ring-white/10"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 1.6, repeat: Infinity, ease: "linear" }}
+        >
+          {[14, 24, 34].map((m) => (
+            <span key={m} className="absolute rounded-full border border-white/[0.07]" style={{ inset: `${m}%` }} />
+          ))}
+          <span className="absolute inset-[38%] rounded-full bg-gradient-to-br from-red-500 to-amber-500" />
+          <span className="absolute left-1/2 top-1/2 h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#0a0a0a]" />
+          <span className="absolute inset-0 rounded-full bg-[conic-gradient(from_0deg,transparent_0deg,rgba(255,255,255,0.12)_30deg,transparent_70deg)]" />
+        </motion.div>
       );
     case "view":
     case "hello":
       return (
-        <div className="flex h-full w-full items-center justify-center rounded-full bg-[#4A94BA] text-[11px] font-semibold uppercase tracking-[0.2em] text-white shadow-[0_0_40px_rgba(74,148,186,0.55)]">
+        <div className={`flex h-full w-full items-center justify-center rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] text-white ${p.fill}`}>
           {LABEL[mode]}
         </div>
       );
     case "link":
-      return <div className="h-full w-full rounded-full border border-[#7cc4e4] bg-[#7cc4e4]/10" />;
+      return <div className={`h-full w-full rounded-full border ${p.ring}`} />;
     default:
       return <div className="h-full w-full rounded-full border border-white/50" />;
   }
 }
 
-export default function SectionCursor({ scope, enabled }: { scope: RefObject<HTMLElement | null>; enabled: boolean }) {
+export default function SectionCursor({
+  scope,
+  enabled,
+  theme = "engineer",
+}: {
+  scope: RefObject<HTMLElement | null>;
+  enabled: boolean;
+  theme?: CursorTheme;
+}) {
   const [finePointer, setFinePointer] = useState(false);
   const [visible, setVisible] = useState(false);
   const [mode, setMode] = useState<CursorMode>("default");
@@ -111,6 +155,7 @@ export default function SectionCursor({ scope, enabled }: { scope: RefObject<HTM
   if (!active || typeof document === "undefined") return null;
 
   const size = SIZE[mode];
+  const showDot = mode !== "view" && mode !== "hello" && mode !== "vinyl";
 
   return createPortal(
     <AnimatePresence>
@@ -138,14 +183,14 @@ export default function SectionCursor({ scope, enabled }: { scope: RefObject<HTM
                   transition={{ duration: 0.2 }}
                   className="h-full w-full"
                 >
-                  <Shape mode={mode} />
+                  <Shape mode={mode} theme={theme} />
                 </motion.div>
               </AnimatePresence>
             </motion.div>
           </motion.div>
-          {mode !== "view" && mode !== "hello" && (
+          {showDot && (
             <motion.div style={{ x: dx, y: dy }} className="absolute left-0 top-0">
-              <div className="h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#a5dcf3]" />
+              <div className={`h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full ${PALETTE[theme].dot}`} />
             </motion.div>
           )}
         </motion.div>
