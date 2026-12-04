@@ -8,7 +8,7 @@ import BassWave from "./BassWave";
 import StageLights from "./StageLights";
 import { eyebrow, mono, serif } from "./styles";
 
-const TITLE = "The Artist.";
+const TITLE = "The Alchemist";
 
 function Vinyl() {
   return (
@@ -74,7 +74,7 @@ export default function Hero() {
             Bassist &amp; Musician
           </motion.p>
 
-          <h1 className={`${serif} mt-6 whitespace-nowrap text-[clamp(3.2rem,10cqw,7.5rem)] italic leading-[0.95] text-stone-50`} aria-label={TITLE}>
+          <h1 className={`${serif} mt-6 whitespace-nowrap text-[clamp(2.6rem,8.4cqw,6.5rem)] italic leading-[0.95] text-stone-50`} aria-label={TITLE}>
             {TITLE.split("").map((ch, i) => (
               <motion.span
                 key={i}
@@ -95,8 +95,8 @@ export default function Hero() {
             transition={{ delay: 1.2, duration: 0.9 }}
             className="mt-8 max-w-md text-base font-light leading-relaxed text-stone-300 @3xl:text-lg"
           >
-            <strong className="font-normal text-white">Bass guitar</strong> is the art of grounding the melody and driving the rhythm. A visceral way to
-            tell stories through low frequencies and <em className="text-amber-100">share heavy emotions</em> with the crowd.
+            Sound builds <em className="text-amber-100">cathedrals out of nothing at all</em>, raising walls of vibration around whatever words failed
+            to stay. A shifting house of half-remembered seasons and quiet mirrors where time loses its straight line.
           </motion.p>
 
           <motion.div
