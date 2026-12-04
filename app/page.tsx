@@ -150,12 +150,10 @@ export default function Home() {
         variants={isDesktop ? leftSideVariants : undefined}
         transition={transition}
       >
-        {isOpen && (
-          <EngineerSide 
-            isActive={!isDesktop || hoveredSide === "left" || hoveredSide === null} 
-            isShrunk={isDesktop && hoveredSide === "right"}
-          />
-        )}
+        <EngineerSide
+          isActive={isOpen && (!isDesktop || hoveredSide === "left" || hoveredSide === null)}
+          isShrunk={isDesktop && hoveredSide === "right"}
+        />
         <AnimatePresence>{isOpen && isDesktop && hoveredSide === "right" && <EngineerAmbient key="engineer-ambient" />}</AnimatePresence>
       </motion.div>
 
@@ -168,12 +166,10 @@ export default function Home() {
         variants={isDesktop ? rightSideVariants : undefined}
         transition={transition}
       >
-        {isOpen && (
-          <ArtistSide 
-            isActive={!isDesktop || hoveredSide === "right" || hoveredSide === null} 
-            isShrunk={isDesktop && hoveredSide === "left"}
-          />
-        )}
+        <ArtistSide
+          isActive={isOpen && (!isDesktop || hoveredSide === "right" || hoveredSide === null)}
+          isShrunk={isDesktop && hoveredSide === "left"}
+        />
         <AnimatePresence>{isOpen && isDesktop && hoveredSide === "left" && <ArtistAmbient key="artist-ambient" />}</AnimatePresence>
       </motion.div>
 

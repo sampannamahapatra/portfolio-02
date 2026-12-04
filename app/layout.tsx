@@ -32,19 +32,43 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+const SITE_URL = "https://sam.haorgrix.com";
 const title = "Sampanna Mahapatra | Software Engineer & Bassist";
 const description =
-  "Portfolio of Sampanna Mahapatra: software engineer building backend systems and interfaces, and bassist in the Bangladeshi underground music scene.";
+  "Sampanna Mahapatra is a full-stack and machine learning engineer, Co-Founder & COO of HaorGrix, and a bassist in the Bangladeshi underground music scene (WARSITE, Strive Bangladesh). Portfolio, work and music.";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title,
   description,
-  authors: [{ name: "Sampanna Mahapatra" }],
-  keywords: ["Sampanna Mahapatra", "software engineer", "bassist", "portfolio", "Bangladesh"],
+  applicationName: "Sampanna Mahapatra",
+  authors: [{ name: "Sampanna Mahapatra", url: SITE_URL }],
+  creator: "Sampanna Mahapatra",
+  keywords: [
+    "Sampanna Mahapatra",
+    "Sampanna",
+    "HaorGrix",
+    "HaorGrix COO",
+    "software engineer",
+    "machine learning engineer",
+    "full-stack engineer",
+    "bassist",
+    "WARSITE",
+    "Strive Bangladesh",
+    "Northern University Bangladesh",
+    "Bangladesh",
+  ],
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 } },
   openGraph: {
     title,
     description,
+    url: SITE_URL,
+    siteName: "Sampanna Mahapatra",
     type: "profile",
+    firstName: "Sampanna",
+    lastName: "Mahapatra",
+    locale: "en_US",
     images: [{ url: "/images/engineer-profile.png", alt: "Sampanna Mahapatra" }],
   },
   twitter: {
@@ -53,6 +77,50 @@ export const metadata: Metadata = {
     description,
     images: ["/images/engineer-profile.png"],
   },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": `${SITE_URL}/#person`,
+      name: "Sampanna Mahapatra",
+      givenName: "Sampanna",
+      familyName: "Mahapatra",
+      url: SITE_URL,
+      image: `${SITE_URL}/images/engineer-profile.png`,
+      jobTitle: "Co-Founder & Chief Operating Officer",
+      description,
+      worksFor: { "@type": "Organization", name: "HaorGrix", url: "https://haorgrix.com" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Northern University Bangladesh" },
+      knowsAbout: ["Software engineering", "Machine learning", "Full-stack development", "Bass guitar", "Music"],
+      address: { "@type": "PostalAddress", addressLocality: "Dhaka", addressCountry: "BD" },
+      sameAs: [
+        "https://haorgrix.com/team/sampanna-mahapatra",
+        "https://github.com/sampannamahapatra",
+        "https://www.linkedin.com/in/sampanna-mahapatra-9901853aa/",
+        "https://www.facebook.com/sampanna.mahapatra.2024",
+        "https://www.instagram.com/_brain_damage__/",
+      ],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "Sampanna Mahapatra",
+      about: { "@id": `${SITE_URL}/#person` },
+      inLanguage: "en",
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profile`,
+      url: SITE_URL,
+      name: title,
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -69,6 +137,7 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} ${sora.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
       >
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
         {children}
       </body>
     </html>
