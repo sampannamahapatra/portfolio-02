@@ -60,6 +60,11 @@ export default function Hero() {
       onMouseMove={onMove}
       className="relative flex min-h-screen w-full items-center overflow-hidden px-6 pb-24 pt-28 @3xl:px-14"
     >
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <Image src="/images/artist-hero-bg.jpg" alt="" fill priority sizes="100vw" className="object-cover object-[50%_35%] opacity-[0.22] grayscale" />
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0c0a09]/70 via-[#0c0a09]/40 to-[#0c0a09]" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0c0a09]/80 via-transparent to-[#0c0a09]/60" />
+      </div>
       <StageLights />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-14 @4xl:grid-cols-[1.05fr_0.95fr]">
@@ -134,8 +139,8 @@ export default function Hero() {
             <div className="relative h-full w-full overflow-hidden rounded-b-[40px] rounded-t-[220px] border border-white/10 shadow-[0_40px_120px_rgba(0,0,0,0.8)]">
               <motion.div className="absolute -inset-6" style={{ x: shiftX }}>
                 <Image
-                  src="/images/artist-profile.jpg"
-                  alt="Sampanna Mahapatra playing bass on stage"
+                  src="/images/artist-stage-bw.jpg"
+                  alt="Sampanna Mahapatra playing a five-string bass on stage"
                   fill
                   priority
                   sizes="(min-width: 1024px) 30vw, 80vw"
