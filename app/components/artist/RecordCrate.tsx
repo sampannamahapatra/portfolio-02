@@ -106,7 +106,7 @@ export default function RecordCrate() {
             </h2>
           </div>
           <p className="max-w-xs text-sm leading-relaxed text-stone-400 @3xl:text-right">
-            Records I&apos;ve played on, from the underground up. Hover a sleeve to pull the vinyl out.
+            Records I&apos;ve played on, from the underground up. Hover or tap a sleeve to pull the vinyl out.
           </p>
         </div>
 

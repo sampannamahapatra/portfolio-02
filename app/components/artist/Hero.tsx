@@ -129,7 +129,7 @@ export default function Hero() {
         </div>
 
         <motion.div
-          className="order-1 mx-auto w-full max-w-[420px] [perspective:1200px] @4xl:order-2"
+          className="order-1 mx-auto w-full max-w-[280px] [perspective:1200px] @xl:max-w-[340px] @4xl:order-2 @4xl:max-w-[420px]"
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.4, duration: 1.4, ease: [0.16, 1, 0.3, 1] }}

@@ -22,6 +22,21 @@ export default function Home() {
   }, []);
 
   const [hintSide, setHintSide] = useState<"engineer" | "artist" | null>(null);
+  const [fabHidden, setFabHidden] = useState(false);
+
+  useEffect(() => {
+    let idle: ReturnType<typeof setTimeout> | undefined;
+    const onScroll = () => {
+      setFabHidden(true);
+      clearTimeout(idle);
+      idle = setTimeout(() => setFabHidden(false), 700);
+    };
+    window.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll, { capture: true });
+      clearTimeout(idle);
+    };
+  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -110,7 +125,9 @@ export default function Home() {
 
       {/* Mobile Toggle Button */}
       {!isDesktop && isOpen && (
-        <div className="fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col items-end gap-3">
+        <div
+          className={`fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-4 z-[60] flex flex-col items-end gap-3 transition-all duration-300 ${fabHidden ? "pointer-events-none translate-y-24 opacity-0" : "translate-y-0 opacity-100"}`}
+        >
           <AnimatePresence>
             {hintSide === activeMobileSide && (
               <motion.div

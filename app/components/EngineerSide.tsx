@@ -471,7 +471,10 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
                   HaorGrix<span className="text-[#4A94BA]">.</span>
                 </h2>
               </ScrollLight>
-              <Eyebrow>Co-Founder &amp; Chief Operating Officer</Eyebrow>
+              <Eyebrow>
+                <span className="sm:hidden">Co-Founder &amp; COO</span>
+                <span className="hidden sm:inline">Co-Founder &amp; Chief Operating Officer</span>
+              </Eyebrow>
             </Reveal>
 
             <div className="mt-14 grid items-center gap-10 @4xl:grid-cols-[1.05fr_0.95fr] [&>*]:min-w-0">
