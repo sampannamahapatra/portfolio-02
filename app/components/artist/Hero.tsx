@@ -13,8 +13,8 @@ const TITLE = "The Alchemist";
 function Vinyl() {
   return (
     <motion.a
-      href="#artist-work"
-      aria-label="Jump to the discography"
+      href="#artist-contact"
+      aria-label="Let's jam: go to the contact section"
       initial={{ opacity: 0, scale: 0.8, rotate: -40 }}
       animate={{ opacity: 1, scale: 1, rotate: 0 }}
       transition={{ delay: 1.3, duration: 1, ease: [0.16, 1, 0.3, 1] }}
@@ -34,7 +34,7 @@ function Vinyl() {
         </span>
       </motion.div>
       <span className={`${mono} absolute -bottom-7 whitespace-nowrap text-[9px] uppercase tracking-[0.3em] text-stone-500 transition-colors group-hover:text-amber-200`}>
-        Drop the needle
+        Let&apos;s jam
       </span>
     </motion.a>
   );
