@@ -15,7 +15,7 @@ import LightLine from "./artist/LightLine";
 import { mono } from "./artist/styles";
 
 const NAV = [
-  { label: "Stage", id: "artist-hero" },
+  { label: "Intro", id: "artist-hero" },
   { label: "Story", id: "artist-story" },
   { label: "Gallery", id: "artist-gallery" },
   { label: "Records", id: "artist-work" },
@@ -47,7 +47,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.9, duration: 0.7 }}
           aria-label="Artist sections"
-          className={`${mono} absolute left-1/2 top-5 z-[100] flex w-max max-w-[94%] -translate-x-1/2 items-center gap-3.5 overflow-x-auto rounded-full border border-stone-800/80 bg-[#0c0a09]/75 px-5 py-2 text-[10px] uppercase tracking-[0.18em] text-stone-400 backdrop-blur-md [scrollbar-width:none] sm:gap-5 sm:tracking-[0.25em]`}
+          className={`${mono} absolute left-1/2 top-5 z-[100] flex w-max max-w-[94%] -translate-x-1/2 items-center gap-3 overflow-x-auto rounded-full border border-stone-800/80 bg-[#0c0a09]/75 px-4 py-2 text-[10px] uppercase tracking-[0.12em] text-stone-400 backdrop-blur-md [scrollbar-width:none] sm:gap-5 sm:px-5 sm:tracking-[0.25em]`}
         >
           {NAV.map((n) => (
             <a key={n.id} href={`#${n.id}`} className="group relative shrink-0 py-1.5 transition-colors hover:text-amber-100">
