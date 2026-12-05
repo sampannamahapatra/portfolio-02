@@ -9,6 +9,7 @@ import { ScrollContainerContext } from "./engineer/ScrollLight";
 import Hero from "./artist/Hero";
 import Story from "./artist/Story";
 import FilmStrip from "./artist/FilmStrip";
+import StageWall from "./artist/StageWall";
 import RecordCrate from "./artist/RecordCrate";
 import Contact from "./artist/Contact";
 import LightLine from "./artist/LightLine";
@@ -74,6 +75,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
 
             <Story />
             <FilmStrip />
+            <StageWall />
             <RecordCrate />
             <Contact />
 
