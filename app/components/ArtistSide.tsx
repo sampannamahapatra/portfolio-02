@@ -11,8 +11,8 @@ import Story from "./artist/Story";
 import FilmStrip from "./artist/FilmStrip";
 import RecordCrate from "./artist/RecordCrate";
 import Contact from "./artist/Contact";
-import Marquee from "./artist/Marquee";
-import { mono, serif } from "./artist/styles";
+import LightLine from "./artist/LightLine";
+import { mono } from "./artist/styles";
 
 const NAV = [
   { label: "Stage", id: "artist-hero" },
@@ -70,13 +70,7 @@ export default function ArtistSide({ isActive, isShrunk }: { isActive: boolean; 
           <motion.div className="@container relative w-full" variants={contentVariants} initial="hidden" animate={isActive ? "visible" : "shrunk"}>
             <Hero />
 
-            <div className="border-y border-stone-900 bg-[#090807] py-6">
-              <Marquee
-                items={["WARSITE", "Strive Bangladesh", "Plasmic Knock", "Nikhonj", "Sindhur Pathyatri"]}
-                duration={26}
-                itemClassName={`${serif} text-[clamp(1.6rem,4.5cqw,3rem)] italic text-stone-300`}
-              />
-            </div>
+            <LightLine text="There is a light and it never goes out..." />
 
             <Story />
             <FilmStrip />
