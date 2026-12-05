@@ -8,10 +8,10 @@ type Release = { title: string; artist: string; status: "Released" | "Upcoming";
 
 const RELEASES: Release[] = [
   { title: "Bikkhob", artist: "Strive", status: "Released", link: "https://youtu.be/p-0fFCdOKmw?si=7ZBHo1a0lYwgl6P7", hue: "from-red-700 via-red-900 to-stone-950" },
-  { title: "Punorutthan", artist: "Warsite", status: "Upcoming", hue: "from-amber-600 via-orange-900 to-stone-950" },
+  { title: "Punorutthan", artist: "Warsite", status: "Released", link: "https://youtu.be/OuKtZl3GjaM", hue: "from-amber-600 via-orange-900 to-stone-950" },
   { title: "Amar Cokher Paane", artist: "Sindhur Pathyatri", status: "Released", link: "https://youtu.be/_x5HyPwO37M?si=2-p2UZdaRxjCOYFS", hue: "from-stone-500 via-stone-800 to-stone-950" },
   { title: "Bishorjon", artist: "Nikhonj", status: "Released", link: "https://youtu.be/gIAck51vVK0?si=EYw5MyB2Q30LTZQL", hue: "from-rose-800 via-stone-900 to-black" },
-  { title: "Ashokiyota", artist: "", status: "Upcoming", hue: "from-amber-800 via-red-950 to-black" },
+  { title: "Ashokiyota", artist: "Strive", status: "Released", link: "https://youtu.be/ktasvO0gGnE", hue: "from-amber-800 via-red-950 to-black" },
 ];
 
 function EqBars() {
