@@ -7,21 +7,30 @@ import { ScrollContainerContext } from "../engineer/ScrollLight";
 import { eyebrow, mono, serif } from "./styles";
 
 const FRAMES = [
-  { src: "/images/artist_showcase_1_1775469254138.png", tag: "01 · Performance", title: "The Visceral Response" },
-  { src: "/images/artist_showcase_2_1775469270702.png", tag: "02 · Detail", title: "Instrument Detail" },
-  { src: "/images/artist_showcase_3_1775469288323.png", tag: "03 · Studio", title: "Studio Session" },
-  { src: "/images/artist_showcase_4_1775469303104.png", tag: "04 · Live", title: "Concert Energy" },
+  { src: "/images/gallery/live-01.jpg", title: "Under the Floodlights", alt: "Sampanna playing bass on an open-air stage at night, black and white", pos: "50% 30%" },
+  { src: "/images/gallery/live-02.jpg", title: "Red Room", alt: "Sampanna and the band performing under deep red stage light", pos: "50% 45%" },
+  { src: "/images/gallery/live-03.jpg", title: "Blue Hour", alt: "The band playing to a crowd under blue stage lights", pos: "50% 50%" },
+  { src: "/images/gallery/live-04.jpg", title: "Lean Into It", alt: "Close-up of Sampanna playing a five-string bass, black and white", pos: "50% 40%" },
+  { src: "/images/gallery/live-05.jpg", title: "The Pit", alt: "Crowd and band on a red-lit stage mid-song", pos: "50% 50%" },
+  { src: "/images/gallery/live-06.jpg", title: "In WARSITE Colours", alt: "Sampanna in a WARSITE shirt playing bass on stage", pos: "50% 35%" },
+  { src: "/images/gallery/live-07.jpg", title: "Ember", alt: "Sampanna playing bass in red light with the band behind", pos: "50% 45%" },
+  { src: "/images/gallery/live-08.jpg", title: "Green Room Glow", alt: "The band performing under green stage lights", pos: "50% 50%" },
+  { src: "/images/gallery/live-09.jpg", title: "Static", alt: "Sampanna leaning into a bass line on stage, black and white", pos: "50% 40%" },
+  { src: "/images/gallery/live-10.jpg", title: "Crimson Stage", alt: "Sampanna playing bass on a red-lit stage", pos: "50% 55%" },
+  { src: "/images/gallery/live-11.jpg", title: "Full Band, Full Volume", alt: "The full band performing on stage, black and white", pos: "50% 50%" },
+  { src: "/images/gallery/live-12.jpg", title: "Spotlight", alt: "Band members moving across a red-lit stage", pos: "50% 55%" },
 ];
 
 const SPROCKETS = "bg-[length:28px_100%] bg-[repeating-linear-gradient(90deg,transparent_0_8px,rgba(250,250,249,0.14)_8px_20px,transparent_20px_28px)]";
 
 function Frame({ f, i }: { f: (typeof FRAMES)[number]; i: number }) {
   return (
-    <figure className="group relative w-[78vw] max-w-[520px] shrink-0 snap-center @3xl:w-[min(44cqw,520px)]">
+    <figure className="group relative w-[78vw] max-w-[520px] shrink-0 snap-center @3xl:w-[min(40cqw,480px)]">
       <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-stone-900">
         <Image
           src={f.src}
-          alt={f.title}
+          alt={f.alt}
+          style={{ objectPosition: f.pos }}
           fill
           sizes="(min-width: 1024px) 40vw, 80vw"
           className="object-cover brightness-[0.8] contrast-[1.1] saturate-[0.85] transition-all duration-[1.6s] ease-out group-hover:scale-[1.06] group-hover:brightness-100 group-hover:saturate-100"
@@ -30,7 +39,7 @@ function Frame({ f, i }: { f: (typeof FRAMES)[number]; i: number }) {
         <div className="bg-noise absolute inset-0 opacity-20 mix-blend-overlay" />
         <span className={`${mono} absolute left-4 top-3 text-[10px] tracking-[0.3em] text-amber-200/80`}>{String(i + 1).padStart(2, "0")}A</span>
         <figcaption className="absolute bottom-5 left-5 right-5 translate-y-2 transition-transform duration-500 group-hover:translate-y-0">
-          <p className={`${mono} text-[9px] uppercase tracking-[0.35em] text-stone-400`}>{f.tag}</p>
+          <p className={`${mono} text-[9px] uppercase tracking-[0.35em] text-stone-400`}>{String(i + 1).padStart(2, "0")} · Live</p>
           <p className={`${serif} mt-1 text-2xl italic text-stone-50`}>{f.title}</p>
         </figcaption>
       </div>
@@ -81,7 +90,7 @@ export default function FilmStrip() {
       <div className={pinned ? "sticky top-0 flex h-screen flex-col justify-center overflow-hidden" : "py-28"}>
         <div className="mx-auto mb-12 flex w-full max-w-6xl items-end justify-between gap-6 px-6 @3xl:px-14">
           <div>
-            <p className={eyebrow}>Archive · Contact sheet</p>
+            <p className={eyebrow}>Live · Contact sheet</p>
             <h2 className={`${serif} mt-5 text-[clamp(2.6rem,6cqw,4.5rem)] italic leading-none text-stone-100`}>Gallery.</h2>
           </div>
           <p className={`${mono} hidden text-[10px] uppercase tracking-[0.3em] text-stone-500 @xl:block`}>
