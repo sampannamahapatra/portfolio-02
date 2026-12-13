@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Play } from "lucide-react";
 import { eyebrow, mono, serif, warmGradient } from "./styles";
@@ -13,6 +14,11 @@ const RELEASES: Release[] = [
   { title: "Bishorjon", artist: "Nikhonj", status: "Released", link: "https://youtu.be/gIAck51vVK0?si=EYw5MyB2Q30LTZQL", hue: "from-rose-800 via-stone-900 to-black" },
   { title: "Ashokiyota", artist: "Strive", status: "Released", link: "https://youtu.be/ktasvO0gGnE", hue: "from-amber-800 via-red-950 to-black" },
 ];
+
+function thumbOf(link?: string) {
+  const id = link?.match(/youtu\.be\/([\w-]{11})/)?.[1];
+  return id ? `/images/records/${id}.jpg` : null;
+}
 
 function EqBars() {
   return (
@@ -30,6 +36,7 @@ function EqBars() {
 
 function Sleeve({ r, i }: { r: Release; i: number }) {
   const released = r.status === "Released";
+  const thumb = thumbOf(r.link);
   const Tag = released && r.link ? "a" : "div";
   const linkProps = released && r.link ? { href: r.link, target: "_blank", rel: "noopener noreferrer" } : {};
 
@@ -57,6 +64,13 @@ function Sleeve({ r, i }: { r: Release; i: number }) {
           <div
             className={`relative z-10 flex h-full w-full flex-col justify-between overflow-hidden rounded-sm bg-gradient-to-br ${r.hue} p-4 shadow-[0_30px_60px_rgba(0,0,0,0.6)] ring-1 ring-white/10 transition-transform duration-700 group-hover:-translate-x-[6%] group-hover:-rotate-2`}
           >
+            {thumb && (
+              <>
+                <Image src={thumb} alt="" fill sizes="(min-width: 1024px) 20vw, (min-width: 768px) 33vw, 50vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                <div className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${r.hue} opacity-55 mix-blend-multiply`} />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/95 via-black/60 to-black/30" />
+              </>
+            )}
             <div className="bg-noise pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" />
             <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -right-4 -top-4 h-28 w-28 rounded-full border border-white/10" />

@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent, TouchEvent as ReactTouchEvent } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Expand, Grid3x3, Pause, Play, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Expand, Grid3x3, Play, X } from "lucide-react";
 import { eyebrow, mono, serif } from "./styles";
 
 // Width and height of each /images/gallery/all/stage-NN.jpg, in order.
@@ -141,22 +141,20 @@ export default function StageWall() {
   const total = PHOTOS.length;
   const [index, setIndex] = useState(0);
   const [view, setView] = useState<View>("reel");
-  const [playing, setPlaying] = useState(true);
   const [visible, setVisible] = useState(false);
-  const [hovered, setHovered] = useState(false);
   const [open, setOpen] = useState(false);
   const [deckW, setDeckW] = useState(1000);
   const reduce = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
-  const deckRef = useRef<HTMLDivElement>(null);
+  const roRef = useRef<ResizeObserver | null>(null);
   const drag = useRef<{ x: number; t: number; moved: boolean } | null>(null);
   const wheelLock = useRef(0);
   const suppressClick = useRef(false);
 
   const go = useCallback((i: number) => setIndex(((i % total) + total) % total), [total]);
   const step = useCallback((d: number) => setIndex((i) => (((i + d) % total) + total) % total), [total]);
-  const userGo = useCallback((i: number) => { setPlaying(false); go(i); }, [go]);
-  const userStep = useCallback((d: number) => { setPlaying(false); step(d); }, [step]);
+  const userGo = go;
+  const userStep = step;
   const boxSwipe = useSwipe(step);
 
   useEffect(() => {
@@ -167,16 +165,22 @@ export default function StageWall() {
     return () => io.disconnect();
   }, []);
 
-  useEffect(() => {
-    const el = deckRef.current;
+  const deckRef = useCallback((el: HTMLDivElement | null) => {
+    roRef.current?.disconnect();
+    roRef.current = null;
     if (!el) return;
-    const ro = new ResizeObserver(() => setDeckW(el.clientWidth));
+    const measure = () => {
+      if (el.clientWidth > 0) setDeckW(el.clientWidth);
+    };
+    const ro = new ResizeObserver(measure);
     ro.observe(el);
-    setDeckW(el.clientWidth);
-    return () => ro.disconnect();
-  }, [view]);
+    roRef.current = ro;
+    measure();
+  }, []);
 
-  const running = view === "reel" && playing && visible && !hovered && !open && !reduce;
+  useEffect(() => () => roRef.current?.disconnect(), []);
+
+  const running = view === "reel" && visible && !open && !reduce;
   useEffect(() => {
     if (!running) return;
     const t = window.setTimeout(() => step(1), INTERVAL);
@@ -294,8 +298,7 @@ export default function StageWall() {
                 onPointerMove={onMove}
                 onPointerUp={onUp}
                 onPointerCancel={() => { drag.current = null; }}
-                onMouseEnter={() => setHovered(true)}
-                onMouseLeave={() => { setHovered(false); drag.current = null; }}
+                onMouseLeave={() => { drag.current = null; }}
                 style={mobile ? { height: Math.round(maxH + 24) } : undefined}
                 className="relative mt-8 h-[min(118vw,520px)] touch-pan-y select-none outline-none [perspective:1600px] focus-visible:ring-1 focus-visible:ring-amber-300 @3xl:mt-12 @3xl:h-[min(62vh,560px)]"
               >
@@ -346,7 +349,6 @@ export default function StageWall() {
                 <div className="flex items-center gap-2">
                   {[
                     { label: "Previous photo", icon: <ChevronLeft size={20} />, on: () => userStep(-1) },
-                    { label: playing ? "Pause slideshow" : "Play slideshow", icon: playing ? <Pause size={16} /> : <Play size={16} className="translate-x-px" />, on: () => setPlaying((v) => !v) },
                     { label: "Next photo", icon: <ChevronRight size={20} />, on: () => userStep(1) },
                     { label: "Full screen", icon: <Expand size={16} />, on: () => setOpen(true) },
                   ].map((b) => (
