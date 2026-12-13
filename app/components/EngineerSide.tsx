@@ -301,7 +301,7 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
           animate={isActive ? "visible" : "shrunk"}
         >
           {/* Hero */}
-          <section id="engineer-hero" data-cursor="spot" className="relative flex min-h-screen w-full items-center px-6 pb-16 pt-28 @3xl:px-14">
+          <section id="engineer-hero" data-cursor="spot" className="relative flex min-h-[100dvh] w-full items-center overflow-x-clip px-6 pb-16 pt-28 @3xl:px-14">
             <div className="absolute inset-0 opacity-90 [mask-image:radial-gradient(ellipse_at_center,black_55%,transparent_95%)]">
               <ParticleField />
             </div>
@@ -420,10 +420,10 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
                 <div className="flex flex-wrap items-center gap-3">
                   <Eyebrow>The Person Behind the Code</Eyebrow>
                   <nav aria-label="About pages" className={`${mono} flex items-center gap-1 rounded-full border border-white/[0.08] p-1 text-[11px] uppercase tracking-[0.2em]`}>
-                    <a href="#engineer-about" className="rounded-full bg-white/[0.08] px-3 py-1.5 text-white">
+                    <a href="#engineer-about" className="rounded-full bg-white/[0.08] px-3.5 py-2.5 text-white">
                       Profile
                     </a>
-                    <a href="#engineer-education" className="rounded-full px-3 py-1.5 text-slate-400 transition-colors hover:text-white">
+                    <a href="#engineer-education" className="rounded-full px-3.5 py-2.5 text-slate-400 transition-colors hover:text-white">
                       Journey
                     </a>
                   </nav>
@@ -591,7 +591,7 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
                   </div>
                   <div className="flex shrink-0 flex-col items-end gap-1.5">
                     {p.tags.map((t) => (
-                      <span key={t} className={`${mono} text-[9px] uppercase tracking-[0.2em] text-slate-500`}>
+                      <span key={t} className={`${mono} text-[10px] uppercase tracking-[0.2em] text-slate-500`}>
                         {t}
                       </span>
                     ))}
@@ -639,7 +639,7 @@ export default function EngineerSide({ isActive, isShrunk }: { isActive: boolean
               </div>
               <p className={`${mono} mt-6 text-xs tracking-[0.08em] text-slate-500`}>
                 or write to{" "}
-                <a href={`mailto:${EMAIL}`} className="text-[#7cc4e4] underline decoration-[#7cc4e4]/30 underline-offset-4 transition-colors hover:text-white">
+                <a href={`mailto:${EMAIL}`} className="inline-block break-all py-2 text-[#7cc4e4] underline decoration-[#7cc4e4]/30 underline-offset-4 transition-colors hover:text-white">
                   {EMAIL}
                 </a>
               </p>

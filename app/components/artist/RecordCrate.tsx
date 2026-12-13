@@ -60,10 +60,10 @@ function Sleeve({ r, i }: { r: Release; i: number }) {
             <div className="bg-noise pointer-events-none absolute inset-0 opacity-30 mix-blend-overlay" />
             <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full border border-white/10" />
             <div className="pointer-events-none absolute -right-4 -top-4 h-28 w-28 rounded-full border border-white/10" />
-            <span className={`${mono} relative text-[9px] uppercase tracking-[0.3em] text-white/60`}>{String(i + 1).padStart(2, "0")} · Side A</span>
+            <span className={`${mono} relative text-[10px] uppercase tracking-[0.3em] text-white/60`}>{String(i + 1).padStart(2, "0")} · Side A</span>
             <div className="relative">
               <p className={`${serif} text-[clamp(1.15rem,3.6cqw,1.9rem)] italic leading-[1.05] text-white drop-shadow`}>{r.title}</p>
-              {r.artist && <p className={`${mono} mt-2 text-[9px] uppercase tracking-[0.3em] text-white/70`}>{r.artist}</p>}
+              {r.artist && <p className={`${mono} mt-2 text-[10px] uppercase tracking-[0.3em] text-white/70`}>{r.artist}</p>}
             </div>
             {released && (
               <span className="absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
@@ -75,7 +75,7 @@ function Sleeve({ r, i }: { r: Release; i: number }) {
 
         <div className="mt-5 flex items-center justify-between gap-3">
           <span
-            className={`${mono} inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] ${
+            className={`${mono} inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] ${
               released ? "border-amber-400/40 text-amber-200" : "border-stone-700 text-stone-400"
             }`}
           >
@@ -83,7 +83,7 @@ function Sleeve({ r, i }: { r: Release; i: number }) {
             {released ? "Released" : "Coming soon"}
           </span>
           {released && (
-            <span className={`${mono} hidden items-center gap-1 text-[9px] uppercase tracking-[0.2em] text-stone-500 transition-colors group-hover:text-amber-200 @3xl:flex`}>
+            <span className={`${mono} hidden items-center gap-1 text-[10px] uppercase tracking-[0.2em] text-stone-500 transition-colors group-hover:text-amber-200 @3xl:flex`}>
               YouTube <ArrowUpRight size={12} />
             </span>
           )}

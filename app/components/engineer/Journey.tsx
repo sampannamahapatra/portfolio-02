@@ -299,7 +299,7 @@ function SocialModal({ m, social, onClose }: { m: Milestone; social: Social; onC
             <span className={`${mono} text-[10px] uppercase tracking-[0.25em] text-slate-400`}>
               Facebook {social.kind === "post" ? "post" : "page"}
             </span>
-            <span className={`${mono} ml-1 rounded-full px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] ${KIND_STYLE[m.kind]}`}>{m.kind}</span>
+            <span className={`${mono} ml-1 rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] ${KIND_STYLE[m.kind]}`}>{m.kind}</span>
           </div>
 
           <h2 className={`${sora} relative mt-6 text-2xl font-bold leading-[1.1] tracking-[-0.03em] text-white md:mt-10 md:text-[2rem]`}>{m.title}</h2>
@@ -424,7 +424,7 @@ function MilestoneCard({ m, side, onOpen }: { m: Milestone; side: "left" | "righ
               <Icon size={20} />
             </div>
             <div className="flex flex-col items-end gap-2">
-              <span className={`${mono} rounded-full px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] ${KIND_STYLE[m.kind]}`}>{m.kind}</span>
+              <span className={`${mono} rounded-full px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] ${KIND_STYLE[m.kind]}`}>{m.kind}</span>
               <span className={`${mono} text-[10px] uppercase tracking-[0.25em] text-slate-500`}>{m.period}</span>
             </div>
           </div>
@@ -436,7 +436,7 @@ function MilestoneCard({ m, side, onOpen }: { m: Milestone; side: "left" | "righ
             <div className="relative mt-5 flex flex-wrap gap-2">
               {m.stats.map(([k, v]) => (
                 <div key={k} className="rounded-xl border border-white/[0.06] bg-black/25 px-3 py-2">
-                  <p className={`${mono} text-[9px] uppercase tracking-[0.2em] text-slate-500`}>{k}</p>
+                  <p className={`${mono} text-[10px] uppercase tracking-[0.2em] text-slate-500`}>{k}</p>
                   <p className={`${mono} mt-0.5 whitespace-nowrap text-xs text-slate-100`}>{v}</p>
                 </div>
               ))}
@@ -520,7 +520,7 @@ export default function Journey() {
   return (
     <div>
 
-      <div ref={trackRef} className="relative">
+      <div ref={trackRef} className="relative overflow-x-clip">
         <div className="absolute bottom-0 left-[18px] top-0 w-px -translate-x-1/2 bg-white/[0.07] @4xl:left-1/2" />
         <motion.div
           className="absolute left-[18px] top-0 w-[2px] origin-top -translate-x-1/2 bg-gradient-to-b from-[#4A94BA] via-[#7cc4e4] to-[#a5dcf3] shadow-[0_0_12px_rgba(124,196,228,0.7)] @4xl:left-1/2"

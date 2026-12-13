@@ -94,7 +94,7 @@ export default function ArtistAmbient() {
 
       <div className="absolute inset-x-0 top-[66%] flex flex-col items-center gap-2 text-center">
         <span className={`${playfair} text-3xl italic text-stone-100`}>The Artist</span>
-        <span className={`${mono} text-[9px] uppercase tracking-[0.35em] text-stone-500`}>Bassist · Musician</span>
+        <span className={`${mono} text-[10px] uppercase tracking-[0.35em] text-stone-500`}>Bassist · Musician</span>
       </div>
 
       <motion.div

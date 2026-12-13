@@ -39,7 +39,7 @@ function Frame({ f, i }: { f: (typeof FRAMES)[number]; i: number }) {
         <div className="bg-noise absolute inset-0 opacity-20 mix-blend-overlay" />
         <span className={`${mono} absolute left-4 top-3 text-[10px] tracking-[0.3em] text-amber-200/80`}>{String(i + 1).padStart(2, "0")}A</span>
         <figcaption className="absolute bottom-5 left-5 right-5 translate-y-2 transition-transform duration-500 group-hover:translate-y-0">
-          <p className={`${mono} text-[9px] uppercase tracking-[0.35em] text-stone-400`}>{String(i + 1).padStart(2, "0")} · Live</p>
+          <p className={`${mono} text-[10px] uppercase tracking-[0.35em] text-stone-400`}>{String(i + 1).padStart(2, "0")} · Live</p>
           <p className={`${serif} mt-1 text-2xl italic text-stone-50`}>{f.title}</p>
         </figcaption>
       </div>

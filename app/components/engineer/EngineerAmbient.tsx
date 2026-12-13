@@ -98,7 +98,7 @@ export default function EngineerAmbient() {
           transition={{ duration: 3.2, repeat: Infinity, ease: "easeInOut" }}
         />
         <div className={`${mono} absolute inset-0 flex flex-col items-center justify-center text-center`}>
-          <span className="text-[9px] uppercase tracking-[0.3em] text-slate-500">core</span>
+          <span className="text-[10px] uppercase tracking-[0.3em] text-slate-500">core</span>
           <span className={`${sora} text-lg font-bold text-white`}>
             &lt;/&gt;
           </span>
@@ -119,7 +119,7 @@ export default function EngineerAmbient() {
         </motion.ul>
       </div>
 
-      <div className={`${mono} absolute inset-x-0 bottom-28 flex flex-col items-center gap-2 text-[9px] uppercase tracking-[0.3em] text-slate-500`}>
+      <div className={`${mono} absolute inset-x-0 bottom-28 flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-slate-500`}>
         <span className="flex items-center gap-2">
           <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-white/70" />
           systems nominal

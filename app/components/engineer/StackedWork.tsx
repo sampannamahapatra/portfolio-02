@@ -99,14 +99,14 @@ function CaseFile({
               {String(index + 1).padStart(2, "0")}
               <span className="text-lg font-medium text-slate-600"> / {String(total).padStart(2, "0")}</span>
             </span>
-            <span className={`${mono} hidden text-right text-[9px] uppercase tracking-[0.25em] text-slate-500 @xl:inline`}>{entry.chapter}</span>
+            <span className={`${mono} hidden text-right text-[10px] uppercase tracking-[0.25em] text-slate-500 @xl:inline`}>{entry.chapter}</span>
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
-            <span className={`${mono} rounded-full bg-[#4A94BA]/15 px-2.5 py-1 text-[9px] uppercase tracking-[0.2em] text-[#7cc4e4]`}>
+            <span className={`${mono} rounded-full bg-[#4A94BA]/15 px-2.5 py-1 text-[10px] uppercase tracking-[0.2em] text-[#7cc4e4]`}>
               {project.role}
             </span>
-            <span className={`${mono} text-[9px] uppercase tracking-[0.2em] text-slate-500`}>{project.kind}</span>
+            <span className={`${mono} text-[10px] uppercase tracking-[0.2em] text-slate-500`}>{project.kind}</span>
           </div>
 
           <h3 className={`${sora} mt-3 text-[clamp(1.5rem,2.6cqw,2.1rem)] font-bold leading-[1.08] tracking-[-0.03em] text-white`}>
@@ -196,7 +196,7 @@ export default function StackedWork({ chapters }: { chapters: Chapter[] }) {
           {entries.map((e, i) => (
             <span
               key={e.project.title}
-              className={`${mono} flex h-6 w-6 items-center justify-center rounded-full text-[9px] transition-all duration-300 ${
+              className={`${mono} flex h-6 w-6 items-center justify-center rounded-full text-[10px] transition-all duration-300 ${
                 i === active ? "scale-110 bg-[#4A94BA] text-white shadow-[0_0_14px_rgba(124,196,228,0.7)]" : i < active ? "bg-white/15 text-slate-300" : "bg-white/[0.04] text-slate-600"
               }`}
             >

@@ -33,7 +33,7 @@ export function Preview({ project }: { project: Project }) {
           <span className="h-2 w-2 rounded-full bg-[#febc2e]/80" />
           <span className="h-2 w-2 rounded-full bg-[#28c840]/80" />
           {project.live && (
-            <span className={`${mono} ml-2 truncate rounded bg-white/[0.04] px-2 py-0.5 text-[9px] text-slate-500`}>
+            <span className={`${mono} ml-2 truncate rounded bg-white/[0.04] px-2 py-0.5 text-[10px] text-slate-500`}>
               {hostOf(project.live)}
             </span>
           )}

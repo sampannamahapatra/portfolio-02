@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant split (@media (min-width: 1024px) and (min-height: 560px) and (hover: hover));
+
 :root {
   /* Base - Deep Void */
   --background: #020203;

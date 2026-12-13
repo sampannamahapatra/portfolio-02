@@ -15,7 +15,7 @@ export default function Home() {
   const [activeMobileSide, setActiveMobileSide] = useState<"engineer" | "artist">("engineer");
 
   useEffect(() => {
-    const checkDesktop = () => setIsDesktop(window.innerWidth >= 768);
+    const checkDesktop = () => setIsDesktop(window.matchMedia("(min-width: 1024px) and (min-height: 560px) and (hover: hover)").matches);
     checkDesktop();
     window.addEventListener("resize", checkDesktop);
     return () => window.removeEventListener("resize", checkDesktop);
@@ -80,7 +80,7 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
     <main
-      className="flex h-[100dvh] md:h-screen flex-col md:flex-row overflow-hidden bg-black text-[var(--foreground)] relative"
+      className="flex h-[100dvh] split:h-screen flex-col split:flex-row overflow-hidden bg-black text-[var(--foreground)] relative"
       onMouseMove={() => !isOpen && setIsOpen(true)}
       onClick={() => !isOpen && setIsOpen(true)}
     >
@@ -92,7 +92,7 @@ export default function Home() {
             key="curtain"
             exit={{ opacity: 1 }}
             transition={curtainTransition}
-            className="absolute inset-0 z-50 flex flex-col md:flex-row pointer-events-none"
+            className="absolute inset-0 z-50 flex flex-col split:flex-row pointer-events-none"
           >
             {/* Left Curtain */}
             <motion.div
@@ -100,9 +100,9 @@ export default function Home() {
               animate={{ x: isOpen ? "-100%" : "0%", filter: isOpen ? "blur(10px)" : "blur(0px)" }}
               exit={{ x: "-100%" }}
               transition={curtainTransition}
-              className="w-full md:w-1/2 h-[50vh] md:h-full bg-[#030712] flex items-center justify-center md:justify-end pr-0 md:pr-12 md:border-r border-white/5 relative shadow-[20px_0_50px_rgba(0,0,0,0.5)] z-20"
+              className="w-full split:w-1/2 h-[50vh] split:h-full bg-[#030712] flex items-center justify-center split:justify-end pr-0 split:pr-12 split:border-r border-white/5 relative shadow-[20px_0_50px_rgba(0,0,0,0.5)] z-20"
             >
-              <h1 className="text-4xl md:text-5xl lg:text-7xl font-light tracking-[0.3em] uppercase text-white font-sans drop-shadow-lg">
+              <h1 className="text-4xl split:text-5xl lg:text-7xl font-light tracking-[0.3em] uppercase text-white font-sans drop-shadow-lg">
                 Sampanna
               </h1>
             </motion.div>
@@ -113,9 +113,9 @@ export default function Home() {
               animate={{ x: isOpen ? "100%" : "0%", filter: isOpen ? "blur(10px)" : "blur(0px)" }}
               exit={{ x: "100%" }}
               transition={curtainTransition}
-              className="w-full md:w-1/2 h-[50vh] md:h-full bg-[#0c0a09] flex items-center justify-center md:justify-start pl-0 md:pl-12 relative shadow-[-20px_0_50px_rgba(0,0,0,0.5)] z-20"
+              className="w-full split:w-1/2 h-[50vh] split:h-full bg-[#0c0a09] flex items-center justify-center split:justify-start pl-0 split:pl-12 relative shadow-[-20px_0_50px_rgba(0,0,0,0.5)] z-20"
             >
-              <h1 className="text-4xl md:text-5xl lg:text-7xl font-light tracking-[0.3em] uppercase text-white font-sans drop-shadow-lg">
+              <h1 className="text-4xl split:text-5xl lg:text-7xl font-light tracking-[0.3em] uppercase text-white font-sans drop-shadow-lg">
                 Mahapatra
               </h1>
             </motion.div>
@@ -160,7 +160,7 @@ export default function Home() {
 
       {/* Left Side (Engineer) */}
       <motion.div
-        className={`relative flex-1 md:flex-none w-full h-full md:h-screen md:w-1/2 bg-black ${!isDesktop && activeMobileSide !== "engineer" ? "hidden" : "block"}`}
+        className={`relative flex-1 split:flex-none w-full h-full split:h-screen split:w-1/2 bg-black ${!isDesktop && activeMobileSide !== "engineer" ? "hidden" : "block"}`}
         onMouseEnter={() => isDesktop && setHoveredSide("left")}
         onMouseLeave={() => isDesktop && setHoveredSide(null)}
         animate={isDesktop && isOpen ? (hoveredSide === "left" ? "hoverLeft" : hoveredSide === "right" ? "hoverRight" : "default") : (isOpen ? "default" : "initial")}
@@ -176,7 +176,7 @@ export default function Home() {
 
       {/* Right Side (Artist) */}
       <motion.div
-        className={`relative flex-1 md:flex-none w-full h-full md:h-screen md:w-1/2 bg-black ${!isDesktop && activeMobileSide !== "artist" ? "hidden" : "block"}`}
+        className={`relative flex-1 split:flex-none w-full h-full split:h-screen split:w-1/2 bg-black ${!isDesktop && activeMobileSide !== "artist" ? "hidden" : "block"}`}
         onMouseEnter={() => isDesktop && setHoveredSide("right")}
         onMouseLeave={() => isDesktop && setHoveredSide(null)}
         animate={isDesktop && isOpen ? (hoveredSide === "right" ? "hoverRight" : hoveredSide === "left" ? "hoverLeft" : "default") : (isOpen ? "default" : "initial")}

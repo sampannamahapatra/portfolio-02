@@ -33,7 +33,7 @@ function Vinyl() {
           <span className="h-2 w-2 rounded-full bg-[#090807]" />
         </span>
       </motion.div>
-      <span className={`${mono} absolute -bottom-7 whitespace-nowrap text-[9px] uppercase tracking-[0.3em] text-stone-500 transition-colors group-hover:text-amber-200`}>
+      <span className={`${mono} absolute -bottom-7 whitespace-nowrap text-[10px] uppercase tracking-[0.3em] text-stone-500 transition-colors group-hover:text-amber-200`}>
         Let&apos;s jam
       </span>
     </motion.a>
@@ -149,7 +149,7 @@ export default function Hero() {
               </motion.div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#0c0a09] via-transparent to-red-900/10" />
               <div className="bg-noise absolute inset-0 opacity-25 mix-blend-overlay" />
-              <div className={`${mono} absolute bottom-5 left-0 right-0 flex items-center justify-center gap-2 text-[9px] uppercase tracking-[0.35em] text-amber-100/80`}>
+              <div className={`${mono} absolute bottom-5 left-0 right-0 flex items-center justify-center gap-2 text-[10px] uppercase tracking-[0.35em] text-amber-100/80`}>
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500 shadow-[0_0_10px_#ef4444]" />
                 Live · Low end
               </div>
@@ -167,7 +167,7 @@ export default function Hero() {
       <motion.a
         href="#artist-story"
         aria-label="Scroll to story"
-        className={`${mono} absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[9px] uppercase tracking-[0.35em] text-stone-500 hover:text-amber-200`}
+        className={`${mono} absolute bottom-6 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-2 text-[10px] uppercase tracking-[0.35em] text-stone-500 hover:text-amber-200`}
         animate={{ y: [0, 6, 0] }}
         transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
       >

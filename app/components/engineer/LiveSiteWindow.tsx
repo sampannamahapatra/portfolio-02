@@ -63,7 +63,7 @@ export default function LiveSiteWindow({ src, poster, href, host }: Props) {
           <span className="h-2.5 w-2.5 rounded-full bg-[#febc2e]/80" />
           <span className="h-2.5 w-2.5 rounded-full bg-[#28c840]/80" />
           <span className={`${mono} ml-3 truncate rounded bg-white/[0.04] px-3 py-1 text-[10px] text-slate-400`}>{host}</span>
-          <span className={`${mono} ml-auto flex items-center gap-1.5 text-[9px] uppercase tracking-[0.25em] text-rose-300`}>
+          <span className={`${mono} ml-auto flex items-center gap-1.5 text-[10px] uppercase tracking-[0.25em] text-rose-300`}>
             <span className="relative flex h-1.5 w-1.5">
               {playing && <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-400 opacity-70" />}
               <span className={`relative inline-flex h-1.5 w-1.5 rounded-full ${playing ? "bg-rose-400" : "bg-slate-500"}`} />

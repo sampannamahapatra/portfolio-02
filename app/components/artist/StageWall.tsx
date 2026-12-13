@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { eyebrow, mono, serif } from "./styles";
@@ -26,6 +26,7 @@ const PHOTOS = SIZES.map(([w, h], i) => ({
 
 export default function StageWall() {
   const [open, setOpen] = useState<number | null>(null);
+  const touchX = useRef<number | null>(null);
   const close = useCallback(() => setOpen(null), []);
   const step = useCallback((d: number) => setOpen((o) => (o === null ? o : (o + d + PHOTOS.length) % PHOTOS.length)), []);
 
@@ -72,8 +73,8 @@ export default function StageWall() {
       </div>
 
       {current && open !== null && createPortal(
-        <div role="dialog" aria-modal="true" aria-label={current.alt} className="fixed inset-0 z-[100] flex items-center justify-center bg-black/95" onClick={close}>
-          <div className="relative h-[85vh] w-[94vw]" onClick={(e) => e.stopPropagation()}>
+        <div role="dialog" aria-modal="true" aria-label={current.alt} className="fixed inset-0 z-[100] flex items-center justify-center bg-black" onClick={close}>
+          <div className="relative h-[85dvh] w-[94vw] touch-pan-y" onClick={(e) => e.stopPropagation()} onTouchStart={(e) => { touchX.current = e.touches[0].clientX; }} onTouchEnd={(e) => { if (touchX.current === null) return; const dx = e.changedTouches[0].clientX - touchX.current; touchX.current = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); }}>
             <Image src={current.src} alt={current.alt} fill sizes="94vw" className="object-contain" priority />
           </div>
           <button type="button" onClick={close} aria-label="Close" className="absolute right-3 top-3 rounded-full bg-stone-900/80 p-3 text-stone-100">
