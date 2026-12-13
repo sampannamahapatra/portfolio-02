@@ -15,7 +15,11 @@ export default function Home() {
   const [activeMobileSide, setActiveMobileSide] = useState<"engineer" | "artist">("engineer");
 
   useEffect(() => {
-    const checkDesktop = () => setIsDesktop(window.matchMedia("(min-width: 1024px) and (min-height: 560px) and (hover: hover)").matches);
+    const checkDesktop = () => {
+      const desktop = window.matchMedia("(min-width: 1024px) and (min-height: 560px) and (hover: hover)").matches;
+      setIsDesktop(desktop);
+      if (!desktop) setHoveredSide(null);
+    };
     checkDesktop();
     window.addEventListener("resize", checkDesktop);
     return () => window.removeEventListener("resize", checkDesktop);
@@ -71,6 +75,14 @@ export default function Home() {
     hoverRight: { width: "80%" },
     hoverLeft: { width: "20%" },
     default: { width: "50%", opacity: 1 },
+  };
+
+  // Phones and tablets: full width, overriding any split width left inline from a desktop session.
+  const mobileSideVariants: Variants = {
+    initial: { width: "100%", opacity: 1 },
+    hoverLeft: { width: "100%", opacity: 1 },
+    hoverRight: { width: "100%", opacity: 1 },
+    default: { width: "100%", opacity: 1 },
   };
 
   const toggleMobileSide = () => {
@@ -164,7 +176,7 @@ export default function Home() {
         onMouseEnter={() => isDesktop && setHoveredSide("left")}
         onMouseLeave={() => isDesktop && setHoveredSide(null)}
         animate={isDesktop && isOpen ? (hoveredSide === "left" ? "hoverLeft" : hoveredSide === "right" ? "hoverRight" : "default") : (isOpen ? "default" : "initial")}
-        variants={isDesktop ? leftSideVariants : undefined}
+        variants={isDesktop ? leftSideVariants : mobileSideVariants}
         transition={transition}
       >
         <EngineerSide
@@ -180,7 +192,7 @@ export default function Home() {
         onMouseEnter={() => isDesktop && setHoveredSide("right")}
         onMouseLeave={() => isDesktop && setHoveredSide(null)}
         animate={isDesktop && isOpen ? (hoveredSide === "right" ? "hoverRight" : hoveredSide === "left" ? "hoverLeft" : "default") : (isOpen ? "default" : "initial")}
-        variants={isDesktop ? rightSideVariants : undefined}
+        variants={isDesktop ? rightSideVariants : mobileSideVariants}
         transition={transition}
       >
         <ArtistSide
