@@ -1,11 +1,11 @@
 # Deploying sam.haorgrix.com
 
-Production runs on the HaorGrix server `178.104.166.50` (login `sampanna`, sudo).
+Production runs on the HaorGrix server `188.245.205.213` (login `sampanna`, sudo).
 
 | Piece | Value |
 |---|---|
 | URL | https://sam.haorgrix.com (Let's Encrypt via certbot, auto-renew) |
-| DNS | Cloudflare `A sam → 178.104.166.50`, DNS-only |
+| DNS | Cloudflare `A sam → 188.245.205.213`, DNS-only |
 | OS user | `samapp`, PM2 daemon under systemd unit `pm2-samapp` |
 | App | `sam-portfolio`, Next.js on `127.0.0.1:3210` |
 | Files | `/var/www/sam/{releases,current,shared}` |
@@ -18,8 +18,8 @@ From the repo on `main`, after `npm run build` passes locally:
 ```bash
 SHA=$(git rev-parse --short HEAD)
 git archive --format=tar.gz -o /tmp/portfolio-$SHA.tgz HEAD
-scp -i ~/.ssh/haorgrix_sampanna /tmp/portfolio-$SHA.tgz sampanna@178.104.166.50:/tmp/
-ssh -i ~/.ssh/haorgrix_sampanna sampanna@178.104.166.50 \
+scp -i ~/.ssh/haorgrix_sampanna /tmp/portfolio-$SHA.tgz sampanna@188.245.205.213:/tmp/
+ssh -i ~/.ssh/haorgrix_sampanna sampanna@188.245.205.213 \
   "sudo chmod 644 /tmp/portfolio-$SHA.tgz && sudo -u samapp bash -c 'cd ~ && /var/www/sam/shared/deploy.sh /tmp/portfolio-$SHA.tgz'"
 ```
 
